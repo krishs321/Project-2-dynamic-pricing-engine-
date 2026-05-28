@@ -1,0 +1,47 @@
+# =============================================
+# PROJECT 2: DYNAMIC PRICING ENGINE
+# =============================================
+
+print("=== PROJECT 2: DYNAMIC PRICING ENGINE ===\n")
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+import joblib
+
+# Sample Data for Training
+data = {
+    'demand': [100, 150, 200, 120, 180, 250, 90, 300],
+    'stock': [50, 30, 10, 40, 25, 5, 60, 8],
+    'competitor_price': [500, 520, 480, 510, 490, 470, 530, 460],
+    'optimal_price': [520, 550, 620, 530, 580, 650, 510, 680]
+}
+
+df = pd.DataFrame(data)
+
+# Features and Target
+X = df[['demand', 'stock', 'competitor_price']]
+y = df['optimal_price']
+
+# Train Model
+model = LinearRegression()
+model.fit(X, y)
+
+# Save Model
+joblib.dump(model, 'dynamic_pricing_model.pkl')
+print("✅ Dynamic Pricing Model Trained & Saved Successfully!\n")
+
+# Function to Predict Price
+def predict_price(demand, stock, competitor_price):
+    input_data = pd.DataFrame([[demand, stock, competitor_price]], 
+                            columns=['demand', 'stock', 'competitor_price'])
+    predicted_price = model.predict(input_data)[0]
+    return round(predicted_price, 2)
+
+# Test Examples
+print("📊 Test Predictions:")
+print("Demand=200, Stock=20, Competitor=500 → Price:", predict_price(200, 20, 500))
+print("Demand=300, Stock=10, Competitor=480 → Price:", predict_price(300, 10, 480))
+print("Demand=150, Stock=40, Competitor=520 → Price:", predict_price(150, 40, 520))
+
+print("\n💾 Model File Saved: dynamic_pricing_model.pkl")
+print("✅ Project 2 Completed!")
